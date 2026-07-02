@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>h.com</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="h.com home">
+      <span class="brand-mark">h</span>
+      <span class="brand-name">h.com</span>
+    </a>
+    <div class="account-area" id="accountArea"></div>
+  </header>
+
+  <main class="page-shell">
+    <section class="writer-panel" aria-label="Create a blog">
+      <div class="panel-head">
+        <div>
+          <h1>Write a blog</h1>
+          <p>Share an idea, update, or story with everyone on h.com.</p>
+        </div>
+      </div>
+      <form id="blogForm" class="blog-form">
+        <label>
+          <span>Title</span>
+          <input id="blogTitle" maxlength="120" placeholder="Give your blog a title">
+        </label>
+        <label>
+          <span>Blog</span>
+          <textarea id="blogBody" maxlength="5000" rows="8" placeholder="Write something worth talking about..."></textarea>
+        </label>
+        <div class="form-row">
+          <span id="bodyCount" class="body-count">5000</span>
+          <button id="publishButton" class="primary-button" type="submit" disabled>Publish</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="feed-panel" aria-label="Blogs">
+      <div class="feed-head">
+        <h2>Latest blogs</h2>
+        <button id="refreshButton" class="secondary-button" type="button">Refresh</button>
+      </div>
+      <div id="feed" class="feed"></div>
+    </section>
+
+    <aside class="members-panel" aria-label="Users">
+      <h2>Users</h2>
+      <p>Read, like, and comment to interact with other writers.</p>
+      <div id="memberList" class="member-list"></div>
+    </aside>
+  </main>
+
+  <div class="auth-modal" id="authModal">
+    <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="close-button" type="button" id="closeAuth" aria-label="Close">x</button>
+      <div class="brand-mark auth-brand">h</div>
+      <h2 id="authTitle">Create account</h2>
+      <div class="auth-tabs" role="tablist" aria-label="Account options">
+        <button class="auth-tab active" type="button" data-auth-mode="signup">Create account</button>
+        <button class="auth-tab" type="button" data-auth-mode="login">Sign in</button>
+      </div>
+      <form class="auth-form" id="authForm">
+        <label class="signup-only">
+          <span>Name</span>
+          <input id="authName" maxlength="40" autocomplete="name" placeholder="Your name">
+        </label>
+        <label>
+          <span>Handle</span>
+          <input id="authHandle" maxlength="20" autocomplete="username" placeholder="yourhandle">
+        </label>
+        <label>
+          <span>Password</span>
+          <input id="authPassword" type="password" minlength="6" autocomplete="current-password" placeholder="6+ characters">
+        </label>
+        <p class="auth-error" id="authError"></p>
+        <button class="primary-button auth-submit" type="submit">Create account</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
